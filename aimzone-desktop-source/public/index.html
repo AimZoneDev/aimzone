@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d12">
+  <title>AIMZONE — Train your aim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<div class="ambient"></div>
+<header class="topbar">
+  <a class="brand" href="#" data-page="home"><span class="brand-mark">A</span><span>AIM<span class="accent">ZONE</span><small>TRAIN YOUR AIM</small></span></a>
+  <nav class="main-nav">
+    <button data-page="home" class="nav-link active">Accueil</button>
+    <button data-page="trainer" class="nav-link">Entraînement</button>
+    <button data-page="leaderboard" class="nav-link">Classement</button>
+  </nav>
+  <div class="top-actions">
+    <span id="nav-user" class="nav-user hidden"></span>
+    <button id="auth-open" class="btn btn-outline">Connexion</button>
+    <button id="logout" class="btn btn-primary hidden">Déconnexion</button>
+  </div>
+</header>
+
+<main>
+  <section id="page-home" class="page active">
+    <div class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> AIM TRAINING PLATFORM</div>
+        <h1>OWN YOUR<br><span class="outline-text">PRECISION.</span></h1>
+        <p class="hero-lead">Travaille tes réflexes. Perfectionne ta précision. Fais grimper ton niveau, une cible après l'autre.</p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary btn-large" data-page="trainer">LANCER L'ENTRAÎNEMENT <span>↗</span></button>
+          <button class="btn btn-ghost btn-large" data-page="leaderboard">VOIR LE CLASSEMENT</button>
+        </div>
+        <div class="hero-foot"><span>01 / TRAIN</span><i></i><span>02 / IMPROVE</span><i></i><span>03 / DOMINATE</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="crosshair"><span></span><i></i><b></b><em></em></div>
+        <div class="art-ring ring-one"></div><div class="art-ring ring-two"></div>
+        <div class="art-label">AIM<br>IS<br>EVERYTHING</div>
+        <div class="art-coordinate">45° 09' 12.8"N<br>PRECISION UNIT</div>
+      </div>
+    </div>
+    <section class="wrap section-block">
+      <div class="section-heading"><div><div class="eyebrow">CHOOSE YOUR ROUTINE</div><h2>TRAINING <span class="accent">MODES</span></h2></div><span class="section-index">01 — 03</span></div>
+      <div class="mode-grid">
+        <article class="mode-card" data-mode="precision"><div class="mode-number">01</div><div class="mode-icon">◎</div><h3>PRECISION</h3><p>Prends le temps de viser juste. Développe ton contrôle et ta régularité.</p><button class="text-button" data-start="precision">JOUER <span>↗</span></button></article>
+        <article class="mode-card featured" data-mode="reflex"><div class="mode-number">02</div><div class="mode-icon">⌁</div><h3>REFLEX</h3><p>Des cibles apparaissent rapidement. Réagis vite et reste concentré.</p><button class="text-button" data-start="reflex">JOUER <span>↗</span></button></article>
+        <article class="mode-card" data-mode="speed"><div class="mode-number">03</div><div class="mode-icon">ϟ</div><h3>SPEED</h3><p>Enchaîne les cibles et cherche ton meilleur score sur une session intense.</p><button class="text-button" data-start="speed">JOUER <span>↗</span></button></article>
+      </div>
+    </section>
+    <section class="wrap bottom-cta"><div><div class="eyebrow">YOUR PROGRESS STARTS HERE</div><h2>READY TO LEVEL UP?</h2><p>Crée ton compte pour sauvegarder tes scores et rejoindre le classement.</p></div><button class="btn btn-primary" id="cta-auth">CRÉER UN COMPTE ↗</button></section>
+  </section>
+
+  <section id="page-trainer" class="page wrap">
+    <div class="page-title"><div><div class="eyebrow">PRACTICE MAKES PERFECT</div><h1>AIM <span class="accent">TRAINER</span></h1></div><div class="pill">● SESSION D'ENTRAÎNEMENT</div></div>
+    <div class="trainer-toolbar">
+      <div class="mode-select"><button class="mode-tab selected" data-mode-tab="precision">Precision</button><button class="mode-tab" data-mode-tab="reflex">Reflex</button><button class="mode-tab" data-mode-tab="speed">Speed</button></div>
+      <div class="session-stats"><div><small>SCORE</small><strong id="game-score">00000</strong></div><div><small>TEMPS</small><strong id="game-time">30.0</strong></div><div><small>TOUCHES</small><strong id="game-hits">0</strong></div><div><small>PRÉCISION</small><strong id="game-accuracy">100%</strong></div></div>
+    </div>
+    <div class="arena-shell">
+      <div id="arena" class="arena">
+        <div class="arena-hint" id="arena-hint"><div class="hint-cross">+</div><h3>READY WHEN YOU ARE?</h3><p>Choisis un mode puis lance ta session.</p><button class="btn btn-primary" id="game-start">START SESSION ↗</button></div>
+        <div class="arena-overlay hidden" id="arena-result"><div class="eyebrow">SESSION COMPLETE</div><h2 id="result-title">NICE WORK.</h2><div class="result-score" id="result-score">0</div><p id="result-copy">Ton score a été enregistré.</p><button class="btn btn-primary" id="game-again">REJOUER ↗</button></div>
+      </div>
+    </div>
+    <div class="trainer-bottom"><span>CONSEIL : garde ton poignet détendu et privilégie la régularité.</span><span id="save-status">Les résultats sont sauvegardés si tu es connecté.</span></div>
+  </section>
+
+  <section id="page-leaderboard" class="page wrap">
+    <div class="page-title"><div><div class="eyebrow">THE BEST OF THE BEST</div><h1>GLOBAL <span class="accent">RANKING</span></h1></div><div class="pill">TOP PLAYERS</div></div>
+    <div class="table-wrap"><table><thead><tr><th>#</th><th>PLAYER</th><th>BEST SCORE</th><th>AVG. ACCURACY</th><th>GAMES</th></tr></thead><tbody id="leaderboard-body"><tr><td colspan="5" class="empty-cell">Chargement du classement…</td></tr></tbody></table></div>
+    <p class="muted small-note">Le classement affiche le meilleur score enregistré pour chaque joueur.</p>
+  </section>
+
+  <section id="page-dashboard" class="page wrap">
+    <div class="page-title"><div><div class="eyebrow">PLAYER AREA</div><h1>YOUR <span class="accent">DASHBOARD</span></h1></div><div class="pill" id="profile-handle">PLAYER</div></div>
+    <div class="profile-banner"><div class="avatar" id="avatar-letter">A</div><div><div class="eyebrow">WELCOME BACK</div><h2 id="profile-name">Player</h2><p class="muted">Continue à travailler ta précision.</p></div></div>
+    <div class="dashboard-grid">
+      <div class="dash-stat"><small>MEILLEUR SCORE</small><strong id="dash-best">0</strong><span>PERSONAL BEST</span></div>
+      <div class="dash-stat"><small>PARTIES JOUÉES</small><strong id="dash-games">0</strong><span>TOTAL SESSIONS</span></div>
+      <div class="dash-stat"><small>PRÉCISION MOYENNE</small><strong id="dash-accuracy">0%</strong><span>AVERAGE ACCURACY</span></div>
+      <div class="dash-stat"><small>RANG MONDIAL</small><strong id="dash-rank">—</strong><span>GLOBAL POSITION</span></div>
+    </div>
+    <div class="history-panel"><div class="section-heading"><div><div class="eyebrow">YOUR LAST SESSIONS</div><h2>RECENT <span class="accent">ACTIVITY</span></h2></div></div><div id="history-list" class="history-list"><p class="muted">Aucune session pour le moment.</p></div></div>
+  </section>
+</main>
+
+<footer class="footer"><a class="brand mini" href="#"><span class="brand-mark">A</span><span>AIM<span class="accent">ZONE</span><small>TRAIN YOUR AIM</small></span></a><span>UNOFFICIAL AIM TRAINING PROJECT · NOT AFFILIATED WITH RIOT GAMES</span><span>© <span id="year"></span> AIMZONE</span></footer>
+
+<div class="modal-backdrop hidden" id="auth-modal">
+  <div class="auth-modal">
+    <button class="modal-close" id="auth-close" aria-label="Fermer">×</button>
+    <div class="eyebrow">JOIN THE COMMUNITY</div><h2 id="auth-title">WELCOME <span class="accent">BACK.</span></h2>
+    <p class="muted" id="auth-subtitle">Connecte-toi pour retrouver tes statistiques.</p>
+    <div class="auth-switch"><button class="selected" id="login-tab">Connexion</button><button id="register-tab">Inscription</button></div>
+    <form id="auth-form">
+      <label for="username">PSEUDO</label><input id="username" name="username" autocomplete="username" minlength="3" maxlength="16" required placeholder="TonPseudo">
+      <label for="password">MOT DE PASSE</label><input id="password" name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="8 caractères minimum">
+      <p class="form-message" id="auth-message" role="status"></p>
+      <button class="btn btn-primary full-width" id="auth-submit">SE CONNECTER ↗</button>
+    </form>
+    <p class="tiny muted">Pseudo : 3 à 16 lettres, chiffres ou _. Mot de passe : 8 caractères minimum.</p>
+  </div>
+</div>
+<div id="toast" class="toast" role="status"></div>
+</body>
+</html>
