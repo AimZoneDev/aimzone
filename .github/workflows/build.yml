@@ -27,16 +27,18 @@ jobs:
       - name: Installer Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Installer les dépendances
+        working-directory: aimzone-desktop-source
         run: npm install
 
       - name: Construire AIMZONE
+        working-directory: aimzone-desktop-source
         run: npm run ${{ matrix.command }}
 
       - name: Récupérer les applications
         uses: actions/upload-artifact@v4
         with:
           name: AIMZONE-${{ matrix.os }}
-          path: release/*
+          path: aimzone-desktop-source/release/*
