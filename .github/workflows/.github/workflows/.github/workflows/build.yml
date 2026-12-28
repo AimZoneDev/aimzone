@@ -8,13 +8,20 @@ on:
 
 jobs:
   build:
-    runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [windows-latest, macos-latest, ubuntu-latest]
+        include:
+          - os: windows-latest
+            command: dist:win
+          - os: macos-latest
+            command: dist:mac
+          - os: ubuntu-latest
+            command: dist:linux
+
+    runs-on: ${{ matrix.os }}
 
     steps:
-      - name: Télécharger le projet
+      - name: Récupérer le projet
         uses: actions/checkout@v4
 
       - name: Installer Node.js
@@ -26,4 +33,10 @@ jobs:
         run: npm install
 
       - name: Construire AIMZONE
-        run: npm run build
+        run: npm run ${{ matrix.command }}
+
+      - name: Récupérer les applications
+        uses: actions/upload-artifact@v4
+        with:
+          name: AIMZONE-${{ matrix.os }}
+          path: release/*
