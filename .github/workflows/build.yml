@@ -1,4 +1,4 @@
-
+```yaml
 name: Construire AIMZONE
 
 on:
@@ -9,6 +9,7 @@ on:
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         include:
           - os: windows-latest
@@ -42,3 +43,4 @@ jobs:
         with:
           name: AIMZONE-${{ matrix.os }}
           path: aimzone-desktop-source/release/*
+```
